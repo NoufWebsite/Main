@@ -168,7 +168,6 @@ function updateStats() {
     countUp(document.getElementById("statVideos"), all.filter(f => VIDEO_EXT.test(f)).length);
 }
 
-/* ---------- إضافة مشروع ---------- */
 function addProject(image, name, description, media = []) {
     const project = { name, description, media };
     projects.push(project);
@@ -179,7 +178,6 @@ function addProject(image, name, description, media = []) {
     card.setAttribute("role", "button");
 
     card.addEventListener("click", () => {
-        // الضغط على نفس البطاقة مرة ثانية يقفل اللوحة
         if (activeCard === card) closeSide(); else openSide(card, project);
     });
     card.addEventListener("keydown", (e) => {
@@ -224,18 +222,22 @@ function addProject(image, name, description, media = []) {
     observer.observe(card);
 }
 
-/* اختصار: folder("Images/Origami", ["1.webp","2.webp"]) → ["Images/Origami/1.webp", ...] */
+function roveryJoin() {
+    window.location.href = "https://saadsta1.github.io/RoveryWebsite/"
+}
+
 function folder(path, files) {
     return files.map(f => `${path.replace(/\/$/, "")}/${f}`);
 }
 
-/* ---- أضف مشاريعك هنا ---- */
+document.getElementById("roveryButton").addEventListener("click", roveryJoin)
+
 const OrigamiDes = `فن الأوريغامي هو فن طي الورق. أوريغامي كلمة مشتقة من "ORI" التي نشأت من كلمة "ORU" وتعني الطي، وكلمة "GAMI" التي نشأت من كلمة "KAMI" التي تعني الورق.`;
 const PuzzleDes  = `الأحجية هي لغز أو مشكلة معقدة تتطلب تفكيراً منطقياً أو حسابات رياضية للوصول إلى حلها، وهي نوع من التسلية التي تختبر براعة العقل.`;
 const BoardDes   = `تحتوي اللعبة اللوحية على عدة أجزاء: اللوح وهو الجزء الأساسي على شكل سطح مستوٍ تُلعب عليه أنشطة اللعبة، وقد تتضمن الألعاب قطع النرد أو دوران عجلة أو إجابة على أسئلة. يقوم اللاعبون بتحريك القطع على اللوحة وفق قوانين اللعبة.`;
 const GameDes    = `هي ألعاب تفاعلية تعتمد على الدوائر الإلكترونية أو الحواسيب وتُشغل عبر منصات متنوعة مثل أجهزة الحاسوب، والهواتف الذكية، ووحدات التحكم (مثل بلايستيشن وإكس بوكس)، وأجهزة الأركيد، بالإضافة إلى الشبكات القائمة على الخوادم والإنترنت.`;
+const WorkDes = "بعض من نماذج طالباتي الجميلات و المبدعات في مساحة ابتكار"
 
-// ← اكتب أسماء ملفات كل مجلد هنا (صور وفيديوهات)
 addProject("Images/orgimi.webp", "ألعاب الأوريغامي 'Origami'", OrigamiDes,
     folder("Images/orgimi_exm", ["1.webp", "2.webp", "3.webp", "4.webp"]));
 
@@ -247,5 +249,8 @@ addProject("Images/cardboard.webp", "ألعاب لوحية 'Cardboard Games'", B
 
 addProject("Images/game.webp", "ألعاب إلكترونية", GameDes,
     folder("Images/game_exm", ["1.webp", "2.webp", "3.webp", "4.webp"]));
+
+addProject("Images/showcase.png", "نماذج من الطالبات", WorkDes,
+    folder("Images/showcase_exm", ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "7.png", "8.png", "9.png", "10.png", "11.png", "12.png", "13.png", "14.png"]));
 
 updateStats();
